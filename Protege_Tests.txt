@@ -1,0 +1,177 @@
+CF321 | Smart IT Help Desk | Protege rehearsal
+HermiT 1.4.3.456 via OWL API | 38 checks passed, including repeated consistency checks.
+Copy only lines beginning with a colon on its own line into DL Query. Select Instances, clear Direct instances if offered, Execute.
+Use a fresh copy of helpdesk.owl. Run HermiT before step 1. Synchronize after each change.
+Expected results below matched actual sets. Empty means no known matching individual.
+The command-line OWL API logged a loader-configuration supplier error during initialization. Both files loaded and all checks completed.
+
+1. Original ontology | DemoTicket affects CampusWiFi
+
+01  PASS
+OWL 2 DL profile
+Expected = actual: true
+
+02  PASS
+consistent
+Expected = actual: true
+
+03  PASS
+unsatisfiable named classes
+Expected = actual: 0
+
+04  PASS
+:Ticket
+Expected = actual: DemoTicket, OnlineExamTicket, PrinterTicket, RegistrationTicket, ReviewTicket
+
+05  PASS
+:Service
+Expected = actual: CampusWiFi, LabComputers, NewService, StudentPortal, UniversityLMS
+
+06  PASS
+:SupportTeam
+Expected = actual: AccountsTeam, E-LearningTeam, HardwareTeam, NetworkTeam
+
+07  PASS
+:NetworkTicket
+Expected = actual: DemoTicket
+
+08  PASS
+:ApplicationTicket
+Expected = actual: OnlineExamTicket, RegistrationTicket
+
+09  PASS
+:DeviceTicket
+Expected = actual: PrinterTicket
+
+10  PASS
+:Ticket and (:assignedTo some :SupportTeam)
+Expected = actual: DemoTicket, OnlineExamTicket, PrinterTicket, RegistrationTicket
+
+11  PASS
+:Ticket and (:affectsService value :NewService)
+Expected = actual: ReviewTicket
+
+12  PASS
+:Ticket and (:summary value "The Wi-Fi keeps dropping")
+Expected = actual: DemoTicket
+
+13  PASS
+:Service and (:supportedBy value :NetworkTeam)
+Expected = actual: CampusWiFi
+
+14  PASS
+:Ticket and (:assignedTo value :E-LearningTeam)
+Expected = actual: OnlineExamTicket
+
+15  PASS
+:SupportTeam and (inverse :assignedTo value :DemoTicket)
+Expected = actual: NetworkTeam
+
+16  PASS
+:SupportTeam and (inverse :assignedTo value :ReviewTicket)
+Expected = actual: (empty)
+
+17  PASS
+:SupportTeam and (inverse :assignedTo value :OnlineExamTicket)
+Expected = actual: E-LearningTeam
+
+18  PASS
+:SupportTeam and (inverse :assignedTo value :PrinterTicket)
+Expected = actual: HardwareTeam
+
+
+19  PASS
+:SupportTeam and (inverse :assignedTo value :RegistrationTicket)
+Expected = actual: AccountsTeam
+
+2. Replace CampusWiFi with UniversityLMS on DemoTicket.
+
+20  PASS
+consistent
+Expected = actual: true
+
+21  PASS
+:SupportTeam and (inverse :assignedTo value :DemoTicket)
+Expected = actual: E-LearningTeam
+
+22  PASS
+:NetworkTicket
+Expected = actual: (empty)
+
+
+23  PASS
+:ApplicationTicket
+Expected = actual: DemoTicket, OnlineExamTicket, RegistrationTicket
+
+3. Add CampusWiFi as a SECOND service on DemoTicket.
+
+24  PASS
+consistent
+Expected = actual: true
+
+
+25  PASS
+:SupportTeam and (inverse :assignedTo value :DemoTicket)
+Expected = actual: E-LearningTeam, NetworkTeam
+
+4. Remove UniversityLMS from DemoTicket, leaving CampusWiFi.
+
+26  PASS
+consistent
+Expected = actual: true
+
+27  PASS
+:SupportTeam and (inverse :assignedTo value :DemoTicket)
+Expected = actual: NetworkTeam
+
+
+28  PASS
+:NetworkTicket
+Expected = actual: DemoTicket
+
+5. Add NewService supportedBy HardwareTeam.
+
+29  PASS
+consistent
+Expected = actual: true
+
+
+30  PASS
+:SupportTeam and (inverse :assignedTo value :ReviewTicket)
+Expected = actual: HardwareTeam
+
+6. Remove that last supportedBy assertion to restore the original.
+
+31  PASS
+consistent
+Expected = actual: true
+
+32  PASS
+:SupportTeam and (inverse :assignedTo value :ReviewTicket)
+Expected = actual: (empty)
+
+7. Open a separate exported snapshot for StudentPortal, with the original DemoTicket.
+
+33  PASS
+OWL 2 DL profile
+Expected = actual: true
+
+34  PASS
+consistent
+Expected = actual: true
+
+35  PASS
+unsatisfiable named classes
+Expected = actual: 0
+
+36  PASS
+:SupportTeam and (inverse :assignedTo value :CurrentTicket)
+Expected = actual: AccountsTeam
+
+37  PASS
+:ApplicationTicket
+Expected = actual: CurrentTicket, OnlineExamTicket, RegistrationTicket
+
+38  PASS
+:SupportTeam and (inverse :assignedTo value :DemoTicket)
+Expected = actual: NetworkTeam
