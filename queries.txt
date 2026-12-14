@@ -1,0 +1,15 @@
+Run with Instances selected. If the editor displays unprefixed names, omit leading colons.
+Which team owns the demo? NetworkTeam initially, E-LearningTeam after replacing CampusWiFi with UniversityLMS.
+:SupportTeam and (inverse :assignedTo value :DemoTicket)
+
+Which tickets affect network services? Initially DemoTicket.
+:NetworkTicket
+
+Which tickets affect devices? Initially PrinterTicket.
+:DeviceTicket
+
+Which tickets affect applications? Initially OnlineExamTicket and RegistrationTicket.
+:ApplicationTicket
+
+Which team owns the saved report? Use the exported snapshot.
+:SupportTeam and (inverse :assignedTo value :CurrentTicket)
