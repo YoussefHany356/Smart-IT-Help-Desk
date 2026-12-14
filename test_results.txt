@@ -1,0 +1,16 @@
+Desktop input | Expected | Actual
+try to attemb the project | E-LearningTeam | E-LearningTeam
+wifi | NetworkTeam | NetworkTeam
+exam schedule | AccountsTeam | AccountsTeam
+printer | HardwareTeam | HardwareTeam
+not working | No inferred team | No inferred team
+need help | No inferred team | No inferred team
+مش شغال | No inferred team | No inferred team
+المشروع مش بيترفع | E-LearningTeam | E-LearningTeam
+النت واقع | NetworkTeam | NetworkTeam
+الباسورد | AccountsTeam | AccountsTeam
+الشاشة سودا | HardwareTeam | HardwareTeam
+اسايمنت | E-LearningTeam | E-LearningTeam
+forgot password | AccountsTeam | AccountsTeam
+Repeated manual correction and Resolve | Hardware / Resolved | Hardware / Resolved
+HermiT via installed Protege plugin: base and exported snapshot consistent. DemoTicket expected/actual NetworkTeam + NetworkTicket. Exported CurrentTicket expected/actual E-LearningTeam + ApplicationTicket.
